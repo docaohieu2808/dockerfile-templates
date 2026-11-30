@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 ## Builder stage: compile native gems ##
-FROM ruby:4.0.9-alpine3.24 AS builder
+FROM ruby:4.0.10-alpine3.24 AS builder
 # Alpine package versions rotate inside a release, so pinning them would break rebuilds.
 # hadolint ignore=DL3018
 RUN apk add --no-cache build-base
@@ -15,7 +15,7 @@ RUN bundle install --jobs 4 \
     && rm -rf /usr/local/bundle/cache
 
 ## Run stage ##
-FROM ruby:4.0.9-alpine3.24
+FROM ruby:4.0.10-alpine3.24
 ENV RAILS_ENV=production \
     RACK_ENV=production \
     BUNDLE_DEPLOYMENT=1 \
