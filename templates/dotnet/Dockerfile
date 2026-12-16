@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 ## Build stage ##
-FROM mcr.microsoft.com/dotnet/sdk:10.0.403-alpine3.24 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101-alpine3.24 AS build
 WORKDIR /src
 
 # Restore first so the NuGet layer is cached until the project file changes.
@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/root/.nuget/packages \
     dotnet publish App.csproj -c Release -o /out --no-restore /p:UseAppHost=false
 
 ## Run stage ##
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.9-alpine3.24
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1-alpine3.24
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080
 
