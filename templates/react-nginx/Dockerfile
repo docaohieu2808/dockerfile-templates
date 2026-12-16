@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 ## Build stage ##
-FROM node:24.22.1-alpine3.24 AS build
+FROM node:26.15.0-alpine3.24 AS build
 WORKDIR /app
 
 # Install dependencies first so this layer is cached until the lockfile changes.
@@ -12,7 +12,7 @@ COPY . .
 RUN npm run build
 
 ## Run stage ##
-FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24
 
 # Build output directory: "build" (Create React App), "dist" (Vite, Vue, Angular).
 ARG OUT_DIR=build

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 ## Build stage ##
-FROM maven:3.9.16-eclipse-temurin-25-alpine AS build
+FROM maven:3.10.0-eclipse-temurin-27-alpine AS build
 WORKDIR /src
 
 # Resolve dependencies before copying sources so this layer is cached until pom.xml changes.
@@ -12,7 +12,7 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.m2 mvn -B -q package -DskipTests
 
 ## Run stage ##
-FROM eclipse-temurin:25.0.4.1_1-jre-alpine-3.24
+FROM eclipse-temurin:27-jre-alpine-3.24
 
 RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
 WORKDIR /app
